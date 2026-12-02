@@ -127,25 +127,91 @@ export default function AdminNewsPage() {
     setIsModalOpen(true);
   };
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const optimizeImageForUpload = async (file: File): Promise<File> => {
+    // GIF 애니메이션은 원본 유지(4MB 이하), 그 외 대용량 PNG/JPG는 1600px 이하 고화질 JPEG로 자동 경량화
+    if (file.type === 'image/gif' && file.size <= 3.5 * 1024 * 1024) {
+      return file;
+    }
+    if (file.size <= 1.2 * 1024 * 1024) {
+      return file;
+    }
 
-    if (!file.type.startsWith('image/')) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      const objectUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(objectUrl);
+        const maxWidth = 1600;
+        let { width, height } = img;
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(file);
+          return;
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const baseName = file.name.replace(/\.[^.]+$/, '') || 'image';
+        canvas.toBlob(
+          (blob) => {
+            if (blob && blob.size < file.size) {
+              resolve(new File([blob], `${baseName}.jpg`, { type: 'image/jpeg' }));
+            } else {
+              resolve(file);
+            }
+          },
+          'image/jpeg',
+          0.86
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        resolve(file);
+      };
+      img.src = objectUrl;
+    });
+  };
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawFile = e.target.files?.[0];
+    if (!rawFile) return;
+
+    if (!rawFile.type.startsWith('image/')) {
       alert('이미지 파일(jpg, png, gif, webp)만 업로드 가능합니다.');
       return;
     }
 
     setIsUploadingImage(true);
     try {
+      const uploadFile = await optimizeImageForUpload(rawFile);
       const formData = new FormData();
-      formData.append('file', file);
+      formData.append('file', uploadFile);
 
       const res = await fetch('/api/news?action=upload', {
         method: 'POST',
         body: formData,
       });
-      const data = await res.json();
+      const text = await res.text();
+      let data: { success?: boolean; url?: string; error?: string } = {};
+      try {
+        data = JSON.parse(text);
+      } catch {
+        if (res.status === 413) {
+          alert('이미지 용량이 서버 제한(4.5MB)을 초과했습니다. 더 작은 이미지를 선택해 주세요.');
+          return;
+        }
+        alert(`이미지 업로드 오류 (HTTP ${res.status})`);
+        return;
+      }
+
       if (data.success && data.url) {
         setImageUrl(data.url);
       } else {
@@ -153,7 +219,7 @@ export default function AdminNewsPage() {
       }
     } catch (err) {
       console.error(err);
-      alert('이미지 업로드 중 오류가 발생했습니다.');
+      alert('이미지 업로드 중 네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
     } finally {
       setIsUploadingImage(false);
       if (fileInputRef.current) {

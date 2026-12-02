@@ -39,8 +39,16 @@ export async function POST(request: Request) {
         method: 'POST',
         body: formData,
       });
-      const data = await res.json();
-      return NextResponse.json(data, { status: res.status });
+      const rawText = await res.text();
+      try {
+        const data = JSON.parse(rawText);
+        return NextResponse.json(data, { status: res.status });
+      } catch {
+        return NextResponse.json(
+          { success: false, error: `원격 이미지 서버 응답 오류 (HTTP ${res.status})` },
+          { status: res.status || 502 }
+        );
+      }
     }
 
     const body = await request.text();
