@@ -18,29 +18,28 @@ interface SlideItem {
 const SLIDES: SlideItem[] = [
   {
     id: 1,
-    src: '/images/mubinso-trust-flag-banner.webp',
-    alt: '무빈소 장례 전문 공무원라이프 품격 있는 가족장·직장 공식 협약 의전',
-    subtitle: '대한민국 공직사회가 검증한 의전 기준 그대로',
-    title: '품격 있는 무빈소 가족장',
-    seoTitleSuffix: '·직장 전문',
-    badge: '공무원 노조 공식 협약 의전팀 직접 진행 | 일반 시민 동일 혜택 적용',
+    src: '/images/mubinso-slide-respect.webp',
+    alt: '대한민국 공무원노조 공식 협약 전문 의전 공무원 전용 무빈소 장례 서비스 입관식',
+    subtitle: '대한민국 공무원노조 공식 협약 전문 의전',
+    title: '공무원 전용 무빈소 장례 서비스',
+    badge: '공무원 노조 공식 협약 의전팀 직접 진행 | 현직·퇴직 공무원 및 직계가족 특별 우대 적용',
+    subtext: '현직·퇴직 공무원 및 직계가족 전용 특별 우대 혜택 제공',
   },
   {
     id: 2,
-    src: '/images/mubinso-slide-respect.webp',
-    alt: '공공기관 협약 무빈소 장례 전문 1급 장례지도사 정식 입관식 서비스',
-    subtitle: '빈소 비용 거품은 덜고, 마지막 배웅의 정성은 온전히',
-    title: '100% 후불제 무빈소장례',
-    seoTitleSuffix: ' 전문',
-    subtext: '1급 장례지도사의 궁중대렴 정식 입관식 거행',
+    src: '/images/mubinso-slide-safe.webp',
+    alt: '공직사회가 검증한 믿음 품격이 다른 공무원 무빈소 가족장 전문 상담',
+    subtitle: '공직사회가 검증한 믿음, 추가 비용 0원 약속',
+    title: '품격이 다른 공무원 무빈소 가족장',
+    subtext: '불필요한 강매 없는 투명 정산 · 사전 신청 시 10만 원 즉시 차감 혜택',
   },
   {
     id: 3,
-    src: '/images/mubinso-slide-safe.webp',
-    alt: '빈소 비용 거품 없는 무빈소 장례 정찰제 비용 안내 및 상담',
-    subtitle: '사전 확정 견적 외 현장 바가지 0원 약속',
-    title: '단 1원의 추가금 없는 정찰제',
-    subtext: '사전 확정 정찰 견적 외 현장 추가 비용 0원 보증',
+    src: '/images/mubinso-trust-flag-banner.webp',
+    alt: '구리시청·연제구청·인천공무원노조 공식 노조 협약 공무원 가족 특별전용 정찰제 의전 태극기 추모',
+    subtitle: '구리시청·연제구청·인천공무원노조 그 외 다수 공식 노조 협약 의전팀',
+    title: '공무원 가족 특별전용 정찰제 의전',
+    subtext: '1급 장례지도사의 정식 입관식 거행 · 100% 후불제 안심 의전',
   },
 ];
 
@@ -100,7 +99,7 @@ export default function HeroCarousel() {
               )}
 
               <p
-                className="text-[13.5px] sm:text-base md:text-xl lg:text-2xl font-medium text-blue-100 mb-2 md:mb-3 tracking-tight break-keep whitespace-nowrap"
+                className="text-[13.5px] sm:text-base md:text-xl lg:text-2xl font-medium text-blue-100 mb-2 md:mb-3 tracking-tight break-keep max-w-4xl"
                 style={{ textShadow: '1px 1px 3px rgba(0,0,0,0.9)' }}
               >
                 {slide.subtitle}

@@ -127,7 +127,7 @@ export default function VipCardModal({ isOpen, onClose }: VipCardModalProps) {
                   대한민국 공무원 협약 특별할인카드
                 </h3>
                 <p className="text-[11px] sm:text-xs md:text-sm font-semibold text-gray-500 mt-0.5">
-                  (일반 시민 동일 적용)
+                  (현직·퇴직 공무원 및 직계가족 특별 우대 적용)
                 </p>
               </div>
 

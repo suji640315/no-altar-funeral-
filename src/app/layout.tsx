@@ -7,9 +7,9 @@ import StickyBottomBar from "@/components/StickyBottomBar";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://xn--9n2b17ct9ctte97j.net'),
-  title: '무빈소장례 전문 공무원라이프 | 품격 있는 가족장·직장 정찰제 비용안내',
-  description: '공공기관 공식 협약 기준 그대로, 빈소 비용 거품 없이 1급 장례지도사가 정성을 다하는 무빈소장례 전문. 입관식·화장·안치까지 원스톱 지원',
-  keywords: ['무빈소장례', '무빈소장례비용', '가족장', '공무원무빈소장례', '후불제상조', '공무원라이프', '화장장례'],
+  title: '공무원 전용 무빈소 장례 서비스 - (주)공무원라이프 무빈소장례',
+  description: '대한민국 공무원노조 공식 협약 전문 의전. 현직·퇴직 공무원 및 직계가족을 위한 추가 비용 없는 100% 후불제 정찰제 무빈소 가족장 서비스를 제공합니다.',
+  keywords: ['공무원 전용 무빈소 장례', '공무원 무빈소장례', '무빈소장례', '무빈소장례비용', '공무원 가족장', '후불제상조', '공무원라이프'],
   alternates: {
     canonical: 'https://xn--9n2b17ct9ctte97j.net',
   },
@@ -23,16 +23,16 @@ export const metadata: Metadata = {
     apple: '/favicon.png',
   },
   openGraph: {
-    title: '무빈소장례 전문 공무원라이프 | 품격 있는 가족장·직장 정찰제 비용안내',
-    description: '공공기관 공식 협약 기준 그대로, 빈소 비용 거품 없이 1급 장례지도사가 정성을 다하는 무빈소장례 전문. 입관식·화장·안치까지 원스톱 지원',
+    title: '공무원 전용 무빈소 장례 서비스 - (주)공무원라이프 무빈소장례',
+    description: '대한민국 공무원노조 공식 협약 전문 의전. 현직·퇴직 공무원 및 직계가족을 위한 추가 비용 없는 100% 후불제 정찰제 무빈소 가족장 서비스를 제공합니다.',
     url: 'https://xn--9n2b17ct9ctte97j.net',
-    siteName: '무빈소장례 전문 공무원라이프',
+    siteName: '(주)공무원라이프 무빈소장례',
     images: [
       {
         url: 'https://xn--9n2b17ct9ctte97j.net/images/og-mubinso.jpg',
         width: 1200,
         height: 630,
-        alt: '무빈소장례 전문 공무원라이프 대표 썸네일 이미지',
+        alt: '공무원 전용 무빈소 장례 서비스 - (주)공무원라이프 무빈소장례 대표 이미지',
       },
     ],
     locale: 'ko_KR',

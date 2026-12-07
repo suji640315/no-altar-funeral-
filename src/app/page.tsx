@@ -1,23 +1,23 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: '무빈소장례 전문 공무원라이프 | 품격 있는 가족장·직장 정찰제 비용안내',
-  description: '공공기관 공식 협약 기준 그대로, 빈소 비용 거품 없이 1급 장례지도사가 정성을 다하는 무빈소장례 전문. 입관식·화장·안치까지 원스톱 지원',
-  keywords: ['무빈소장례', '무빈소장례비용', '가족장', '공무원무빈소장례', '후불제상조', '공무원라이프', '화장장례'],
+  title: '공무원 전용 무빈소 장례 서비스 - (주)공무원라이프 무빈소장례',
+  description: '대한민국 공무원노조 공식 협약 전문 의전. 현직·퇴직 공무원 및 직계가족을 위한 추가 비용 없는 100% 후불제 정찰제 무빈소 가족장 서비스를 제공합니다.',
+  keywords: ['공무원 전용 무빈소 장례', '공무원 무빈소장례', '무빈소장례', '무빈소장례비용', '공무원 가족장', '후불제상조', '공무원라이프'],
   alternates: {
     canonical: 'https://xn--9n2b17ct9ctte97j.net',
   },
   openGraph: {
-    title: '무빈소장례 전문 공무원라이프 | 품격 있는 가족장·직장 정찰제 비용안내',
-    description: '공공기관 공식 협약 기준 그대로, 빈소 비용 거품 없이 1급 장례지도사가 정성을 다하는 무빈소장례 전문. 입관식·화장·안치까지 원스톱 지원',
+    title: '공무원 전용 무빈소 장례 서비스 - (주)공무원라이프 무빈소장례',
+    description: '대한민국 공무원노조 공식 협약 전문 의전. 현직·퇴직 공무원 및 직계가족을 위한 추가 비용 없는 100% 후불제 정찰제 무빈소 가족장 서비스를 제공합니다.',
     url: 'https://xn--9n2b17ct9ctte97j.net',
-    siteName: '무빈소장례 전문 공무원라이프',
+    siteName: '(주)공무원라이프 무빈소장례',
     images: [
       {
         url: 'https://xn--9n2b17ct9ctte97j.net/images/og-mubinso.jpg',
         width: 1200,
         height: 630,
-        alt: '무빈소장례 전문 공무원라이프 대표 썸네일 이미지',
+        alt: '공무원 전용 무빈소 장례 서비스 - (주)공무원라이프 무빈소장례 대표 이미지',
       },
     ],
     locale: 'ko_KR',
@@ -54,11 +54,12 @@ export default function Home() {
       <section className="py-12 md:py-16 text-center px-4 max-w-4xl mx-auto">
           <h2 className="text-xl md:text-2xl font-bold text-[#00387f] mb-3 tracking-tight break-keep">
             핵심만 봐도 압니다!
-            <span className="sr-only"> — 공공기관 공식 협약 기준 무빈소 장례 핵심 안내</span>
+            <span className="sr-only"> — 공무원노조 공식 협약 기준 공무원 전용 무빈소 장례 핵심 안내</span>
           </h2>
           <p className="text-lg md:text-2xl text-gray-700 font-semibold leading-relaxed break-keep">
-            구리시청, 연제구청, 인천공무원노조 등 공공기관 공식 협약 기준 그대로!<br className="hidden md:block" />
-            까다로운 공직사회가 검증한 의전 품질로, 일반 시민 여러분의 무빈소 가족장을 거품 없는 정찰제로 모십니다.
+            구리시청, 연제구청, 인천공무원노조 등 공공기관 공식 협약 기준 그대로!<br />
+            공무원노조와의 업무협약으로 검증된 믿음과 신뢰로 공무원 가족 여러분을 위한<br className="hidden md:block" />{" "}
+            품격 있는 특별전용 무빈소장례 서비스를 제공합니다.
           </p>
       </section>
 
