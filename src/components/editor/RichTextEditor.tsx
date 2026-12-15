@@ -135,6 +135,15 @@ export function RichTextEditor({
     if (imageFiles.length === 0) return;
     e.preventDefault();
     editorRef.current?.focus();
+    const doc = document as Document & { caretRangeFromPoint?: (x: number, y: number) => Range | null };
+    if (doc.caretRangeFromPoint) {
+      const range = doc.caretRangeFromPoint(e.clientX, e.clientY);
+      if (range) {
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+    }
     imageFiles.forEach((f) => insertImageFile(f));
   };
 
@@ -185,12 +194,12 @@ export function RichTextEditor({
   const handleMoveSelectedImg = (dir: "up" | "down") => {
     if (!selectedImg || !editorRef.current) return;
     const pBlock = selectedImg.closest("p");
-    const block = pBlock && editorRef.current.contains(pBlock) ? pBlock : selectedImg;
-    if (dir === "up" && block.previousElementSibling) {
-      block.parentNode?.insertBefore(block, block.previousElementSibling);
+    const block: Node = pBlock && editorRef.current.contains(pBlock) ? pBlock : selectedImg;
+    if (dir === "up" && block.previousSibling) {
+      block.parentNode?.insertBefore(block, block.previousSibling);
       handleInput();
-    } else if (dir === "down" && block.nextElementSibling) {
-      block.parentNode?.insertBefore(block.nextElementSibling, block);
+    } else if (dir === "down" && block.nextSibling) {
+      block.parentNode?.insertBefore(block.nextSibling, block);
       handleInput();
     }
   };
