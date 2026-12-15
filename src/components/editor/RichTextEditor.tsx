@@ -184,8 +184,8 @@ export function RichTextEditor({
 
   const handleMoveSelectedImg = (dir: "up" | "down") => {
     if (!selectedImg || !editorRef.current) return;
-    const block = selectedImg.closest("p, div") || selectedImg;
-    if (block === editorRef.current) return;
+    const pBlock = selectedImg.closest("p");
+    const block = pBlock && editorRef.current.contains(pBlock) ? pBlock : selectedImg;
     if (dir === "up" && block.previousElementSibling) {
       block.parentNode?.insertBefore(block, block.previousElementSibling);
       handleInput();
