@@ -95,9 +95,8 @@ export function RichTextEditor({
     imageFileInputRef.current?.click();
   };
 
-  const handleImageFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const insertImageFile = (file: File) => {
+    if (!file.type.startsWith("image/")) return;
     const reader = new FileReader();
     reader.onload = (ev) => {
       const img = new Image();
@@ -119,7 +118,37 @@ export function RichTextEditor({
       img.src = ev.target?.result as string;
     };
     reader.readAsDataURL(file);
+  };
+
+  const handleImageFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    insertImageFile(file);
     e.target.value = "";
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    const files = e.dataTransfer?.files;
+    if (!files || files.length === 0) return;
+    const imageFiles = Array.from(files).filter((f) => f.type.startsWith("image/"));
+    if (imageFiles.length === 0) return;
+    e.preventDefault();
+    editorRef.current?.focus();
+    imageFiles.forEach((f) => insertImageFile(f));
+  };
+
+  const handlePaste = (e: React.ClipboardEvent<HTMLDivElement>) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (let i = 0; i < items.length; i++) {
+      if (items[i].type.startsWith("image/")) {
+        const file = items[i].getAsFile();
+        if (file) {
+          e.preventDefault();
+          insertImageFile(file);
+        }
+      }
+    }
   };
 
   const handleFontSize = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -359,6 +388,11 @@ export function RichTextEditor({
           contentEditable
           onInput={handleInput}
           onBlur={handleInput}
+          onDragOver={(e) => {
+            if (e.dataTransfer?.types?.includes("Files")) e.preventDefault();
+          }}
+          onDrop={handleDrop}
+          onPaste={handlePaste}
           style={{ minHeight }}
           data-placeholder={placeholder}
           className="w-full p-4 text-sm leading-relaxed text-gray-900 bg-white focus:outline-none overflow-y-auto cursor-text
