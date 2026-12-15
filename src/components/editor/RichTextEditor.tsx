@@ -89,14 +89,37 @@ export function RichTextEditor({
     }
   };
 
+  const imageFileInputRef = React.useRef<HTMLInputElement>(null);
+
   const handleAddImage = () => {
-    const url = prompt("삽입할 이미지 URL을 입력하세요:", "https://");
-    if (url && url !== "https://") {
-      exec(
-        "insertHTML",
-        `<p><img src="${url}" alt="이미지" style="max-width: 100%; height: auto; border-radius: 4px; margin: 8px 0;" /></p>`
-      );
-    }
+    imageFileInputRef.current?.click();
+  };
+
+  const handleImageFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 1000;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+        exec(
+          "insertHTML",
+          `<p><img src="${dataUrl}" alt="본문 이미지" style="max-width: 100%; height: auto; border-radius: 8px; margin: 12px 0;" /></p>`
+        );
+      };
+      img.src = ev.target?.result as string;
+    };
+    reader.readAsDataURL(file);
+    e.target.value = "";
   };
 
   const handleFontSize = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -287,10 +310,17 @@ export function RichTextEditor({
         >
           <Unlink size={15} />
         </button>
+        <input
+          ref={imageFileInputRef}
+          type="file"
+          accept="image/*"
+          onChange={handleImageFileChange}
+          className="hidden"
+        />
         <button
           type="button"
           onClick={handleAddImage}
-          title="이미지 URL 삽입"
+          title="본문 사진 삽입 (PC에서 선택)"
           className="p-1.5 hover:bg-gray-200 rounded text-gray-600 cursor-pointer"
         >
           <ImageIcon size={15} />
