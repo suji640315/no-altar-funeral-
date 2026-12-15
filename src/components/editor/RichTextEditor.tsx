@@ -36,6 +36,7 @@ export function RichTextEditor({
   const editorRef = useRef<HTMLDivElement>(null);
   const [showHtml, setShowHtml] = useState(false);
   const [htmlSource, setHtmlSource] = useState("");
+  const [selectedImg, setSelectedImg] = useState<HTMLImageElement | null>(null);
   const isUpdatingRef = useRef(false);
 
   useEffect(() => {
@@ -179,6 +180,31 @@ export function RichTextEditor({
       }
       setShowHtml(true);
     }
+  };
+
+  const handleMoveSelectedImg = (dir: "up" | "down") => {
+    if (!selectedImg || !editorRef.current) return;
+    const block = selectedImg.closest("p, div") || selectedImg;
+    if (block === editorRef.current) return;
+    if (dir === "up" && block.previousElementSibling) {
+      block.parentNode?.insertBefore(block, block.previousElementSibling);
+      handleInput();
+    } else if (dir === "down" && block.nextElementSibling) {
+      block.parentNode?.insertBefore(block.nextElementSibling, block);
+      handleInput();
+    }
+  };
+
+  const handleDeleteSelectedImg = () => {
+    if (!selectedImg || !editorRef.current) return;
+    const block = selectedImg.closest("p");
+    if (block && block !== editorRef.current && block.textContent?.trim() === "") {
+      block.remove();
+    } else {
+      selectedImg.remove();
+    }
+    setSelectedImg(null);
+    handleInput();
   };
 
   return (
@@ -372,6 +398,35 @@ export function RichTextEditor({
         </button>
       </div>
 
+      {selectedImg && !showHtml && (
+        <div className="flex items-center justify-between px-3 py-1.5 bg-blue-50 border-b border-blue-200 text-xs">
+          <span className="font-bold text-blue-800">선택된 이미지 관리</span>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => handleMoveSelectedImg("up")}
+              className="px-2 py-1 bg-white hover:bg-blue-100 text-blue-800 border border-blue-200 rounded font-bold cursor-pointer"
+            >
+              ↑ 위로
+            </button>
+            <button
+              type="button"
+              onClick={() => handleMoveSelectedImg("down")}
+              className="px-2 py-1 bg-white hover:bg-blue-100 text-blue-800 border border-blue-200 rounded font-bold cursor-pointer"
+            >
+              ↓ 아래로
+            </button>
+            <button
+              type="button"
+              onClick={handleDeleteSelectedImg}
+              className="px-2 py-1 bg-red-600 hover:bg-red-700 text-white rounded font-bold cursor-pointer"
+            >
+              이미지 삭제
+            </button>
+          </div>
+        </div>
+      )}
+
       {showHtml ? (
         <textarea
           value={htmlSource}
@@ -388,6 +443,13 @@ export function RichTextEditor({
           contentEditable
           onInput={handleInput}
           onBlur={handleInput}
+          onClick={(e) => {
+            if (e.target instanceof HTMLImageElement) {
+              setSelectedImg(e.target);
+            } else {
+              setSelectedImg(null);
+            }
+          }}
           onDragOver={(e) => {
             if (e.dataTransfer?.types?.includes("Files")) e.preventDefault();
           }}
