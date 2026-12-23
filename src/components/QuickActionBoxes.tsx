@@ -38,21 +38,21 @@ export default function QuickActionBoxes() {
             </div>
           </div>
 
-          {/* Box 2: 무빈소 장례 전담 직통상담 02-477-8379 */}
+          {/* Box 2: 24시간 긴급콜센터 1599-8379 */}
           <a
-            href="tel:02-477-8379"
-            title="무빈소 장례 전담 직통상담 전화 바로 연결"
+            href="tel:1599-8379"
+            title="24시간 긴급콜센터 전화 바로 연결"
             className="w-full max-w-[320px] md:w-[310px] h-[115px] bg-white hover:bg-gray-50 rounded-xl shadow-lg border border-gray-200 overflow-hidden flex flex-col items-center justify-center text-center cursor-pointer group transition-transform hover:-translate-y-1"
           >
             <div className="flex items-center gap-1.5 mb-0.5">
               <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-              <p className="text-xs font-bold text-gray-700">무빈소 장례 전담 직통상담</p>
+              <p className="text-xs font-bold text-gray-700">24시간 긴급콜센터</p>
             </div>
             <h3 className="text-2xl font-black text-[#e3000f] tracking-tight group-hover:scale-105 transition-transform">
-              02-477-8379
+              1599-8379
             </h3>
             <p className="text-[11px] text-gray-500 font-medium mt-0.5">
-              (24시간 상황실: 1599-8379)
+              일반문의: 02-477-8379
             </p>
           </a>
 
