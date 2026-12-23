@@ -10,18 +10,27 @@ export default async function AdminPage() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
   const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
   
-  const supabaseAdmin = createClient(supabaseUrl, supabaseServiceRoleKey, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  });
+  let initialInquiries: any[] = [];
+  if (supabaseUrl && supabaseServiceRoleKey) {
+    try {
+      const supabaseAdmin = createClient(supabaseUrl, supabaseServiceRoleKey, {
+        auth: { autoRefreshToken: false, persistSession: false },
+      });
 
-  const { data: initialInquiries, error } = await supabaseAdmin
-    .from('inquiries')
-    .select('*')
-    .order('created_at', { ascending: false })
-    .limit(100);
+      const { data, error } = await supabaseAdmin
+        .from('inquiries')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(100);
 
-  if (error) {
-    console.error('Error fetching inquiries:', error);
+      if (error) {
+        console.error('Error fetching inquiries:', error);
+      } else if (data) {
+        initialInquiries = data;
+      }
+    } catch (err) {
+      console.error('Supabase client error:', err);
+    }
   }
 
   return (
