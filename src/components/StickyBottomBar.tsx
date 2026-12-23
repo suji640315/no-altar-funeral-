@@ -35,14 +35,14 @@ export default function StickyBottomBar() {
             <span>빠른 카톡상담</span>
           </a>
           <a 
-            href="tel:02-477-8379" 
-            title="무빈소 상담 02-477-8379 직통전화 연결"
+            href="tel:1599-8379" 
+            title="24시간 긴급콜센터 1599-8379 직통전화 연결"
             className="flex-[2] flex flex-col items-center justify-center gap-0.5 bg-red-600 text-white font-bold"
           >
             <span className="text-[11px] font-medium opacity-90">터치 시 바로연결</span>
             <div className="flex items-center gap-1.5 text-base sm:text-lg">
               <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
-              <span>무빈소 상담 02-477-8379</span>
+              <span>24시간 긴급콜센터 1599-8379</span>
             </div>
           </a>
         </div>
@@ -63,16 +63,16 @@ export default function StickyBottomBar() {
 
           {/* 직통전화 버튼 */}
           <a
-            href="tel:02-477-8379"
-            title="무빈소 상담 02-477-8379 직통전화 연결"
+            href="tel:1599-8379"
+            title="24시간 긴급콜센터 1599-8379 직통전화 연결"
             className="flex items-center gap-2.5 bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-xl font-bold shadow-md transition-all text-sm group"
           >
             <div className="w-7 h-7 bg-white/20 rounded-lg flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
               <Phone className="w-4 h-4" />
             </div>
             <div className="text-left">
-              <div className="text-[10px] font-medium text-red-100 leading-tight">전담 직통상담</div>
-              <div className="text-sm font-black tracking-tight">무빈소 상담 02-477-8379</div>
+              <div className="text-[10px] font-medium text-red-100 leading-tight">24시간 긴급콜센터</div>
+              <div className="text-sm font-black tracking-tight">1599-8379</div>
             </div>
           </a>
 
